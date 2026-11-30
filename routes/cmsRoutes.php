@@ -49,7 +49,11 @@ Route::group(['prefix' => config('cms.route_prefix')], function () {
     Route::get('/enable', [ContentController::class, 'cms_enable'])->name('cms.enable');
     Route::get('/disable', [ContentController::class, 'cms_disable'])->name('cms.disable');
     Route::post('/test/communication', [ContentController::class, 'testEndpoint'])->name('cms.endpoint.test')->middleware(['response-format:default']);
-    Route::get( '/{page}', [ContentController::class, 'getPageFromCMS'])->name('cms.page');
+    if( config('cms.resolve_pages')){
+        Route::get( '/{page}', [ContentController::class, 'getPageFromCMS'])->name('cms.page');
+    }
 });
 //Route::get('/cms/image/data', [ContentController::class, 'getImageData'])->name('cms.image.data.get');
-Route::fallback([ContentController::class, 'getPageFromCMS']);
+if( config('cms.resolve_pages')){
+    Route::fallback([ContentController::class, 'getPageFromCMS']);
+}

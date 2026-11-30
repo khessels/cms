@@ -20,6 +20,7 @@ return [
     'image_management'              => (int) env('CMS_IMAGE_MANAGEMENT', 0),
     'document_management'           => (int) env('CMS_DOCUMENTS_MANAGEMENT', 0),
     'content_management'            => (int) env('CMS_CONTENT_MANAGEMENT', 0),
+    'resolve_pages'                 => (bool) env('CMS_RESOLVE_PAGES', 1),
 
     'images_disks'                  => explode(',', env('CMS_IMAGES_DISKS', 'public')),
     'content_disks'                 => explode(',', env('CMS_CONTENT_DISKS', 'public')),
